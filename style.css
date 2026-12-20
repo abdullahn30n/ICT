@@ -1,0 +1,266 @@
+/* ==========================================================
+   ICT in Business and E-Commerce - stylesheet
+   Contents: 1 Tokens, 2 Base, 3 Header, 4 Hero, 5 Sections,
+             6 Order tracker, 7 Table, 8 Panels, 9 Footer
+   ========================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --pine: #12362f;
+  --pine-soft: #1f4d44;
+  --paper: #f3f5f1;
+  --white: #ffffff;
+  --tangerine: #ee7a1e;
+  --rose: #f6d9cd;
+  --mist: #d3e5e1;
+  --line: #c5d0c8;
+  --ink: #1b2623;
+
+  --font-head: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-body: "Figtree", "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; max-width: 22ch; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+
+p { margin: 0 0 1rem; max-width: 62ch; }
+
+a:focus-visible,
+summary:focus-visible,
+.table-scroll:focus-visible { outline: 3px solid var(--tangerine); outline-offset: 3px; }
+
+.wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem;
+  padding: .5rem 1rem; background: var(--tangerine); color: var(--pine);
+  z-index: 30;
+}
+.skip:focus { top: 1rem; }
+
+.progress {
+  position: fixed; top: 0; left: 0; z-index: 20;
+  height: 4px; width: 0; background: var(--tangerine);
+}
+
+/* ---------- 3. Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--pine);
+  color: var(--white);
+}
+.site-header__inner {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding-block: .75rem;
+}
+.brand {
+  font-family: var(--font-head); font-weight: 800;
+  color: var(--white); text-decoration: none; white-space: nowrap;
+}
+/* Pill-style menu: the current section gets an orange pill */
+.nav {
+  display: flex; gap: .25rem; margin-left: auto; padding: .25rem;
+  background: var(--pine-soft); border-radius: 99px;
+}
+.nav a {
+  padding: .35rem 1rem; border-radius: 99px;
+  color: var(--mist); font-size: .95rem; font-weight: 600;
+  text-decoration: none; white-space: nowrap;
+}
+.nav a:hover { color: var(--white); }
+.nav a.is-active { background: var(--tangerine); color: var(--pine); }
+
+/* ---------- 4. Hero ---------- */
+.hero { padding: clamp(3rem, 8vw, 6rem) 0; background: var(--mist); }
+.hero__inner {
+  display: grid; gap: 3rem; align-items: center;
+  grid-template-columns: 1.3fr 1fr;
+}
+.lead { font-size: 1.25rem; }
+
+.btn {
+  display: inline-block; padding: .8rem 1.4rem;
+  background: var(--pine); color: var(--white);
+  font-weight: 600; text-decoration: none; border-radius: 4px;
+}
+.btn:hover { background: var(--tangerine); color: var(--pine); }
+
+/* Shipping label */
+.label {
+  background: var(--white);
+  border: 2px solid var(--pine);
+  box-shadow: 8px 8px 0 var(--tangerine);
+  padding: 1.25rem 1.5rem;
+  transform: rotate(2deg);
+}
+.label__row {
+  display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem;
+  margin: 0; padding: .7rem 0;
+  border-bottom: 2px dashed var(--line);
+  font-weight: 600;
+}
+.label__row span { font-weight: 400; color: var(--pine-soft); }
+
+.barcode {
+  height: 54px; margin-top: 1.1rem;
+  background: repeating-linear-gradient(90deg,
+    var(--pine) 0 2px, transparent 2px 5px,
+    var(--pine) 5px 6px, transparent 6px 10px);
+}
+
+/* ---------- 5. Sections ---------- */
+.band { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.band--white { background: var(--white); }
+.band--tint  { background: var(--mist); }
+.band--rose  { background: var(--rose); }
+.band--pine  { background: var(--pine); color: var(--white); }
+.band--pine .eg { color: var(--mist); }
+
+.intro { font-size: 1.15rem; margin-bottom: 2rem; }
+.eg { font-size: .95rem; color: var(--pine-soft); }
+
+/* Three parts of ICT: left rule instead of cards */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.part { border-left: 4px solid var(--tangerine); padding-left: 1.25rem; }
+
+/* Four jobs as a ledger */
+.ledger { margin-top: 2rem; border-top: 2px solid var(--tangerine); }
+.ledger__row {
+  display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 1.5rem;
+  padding: 1.4rem 0; border-bottom: 1px solid var(--pine-soft);
+}
+.ledger__row h3,
+.ledger__row p { margin: 0; }
+
+/* E-commerce kinds */
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 0; }
+.kinds div { padding: 1.25rem; background: var(--white); border: 2px solid var(--pine); }
+.kinds dt { font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; }
+.kinds dd { margin: .4rem 0 0; }
+
+/* ---------- 6. Order tracker ---------- */
+.track {
+  list-style: none; counter-reset: stage;
+  margin: 2.5rem 0 0 1.25rem; padding: 0;
+  border-left: 3px dashed var(--pine);
+}
+.track li { position: relative; padding: 0 0 2.2rem 2.5rem; counter-increment: stage; }
+.track li:last-child { padding-bottom: 0; }
+.track li::before {
+  content: counter(stage);
+  position: absolute; left: calc(-1.25rem - 1.5px); top: 0;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--pine); color: var(--white); font-weight: 600;
+}
+.track h3 { margin-bottom: .4rem; }
+.tool {
+  display: inline-block; margin-bottom: .5rem; padding: .15rem .7rem;
+  background: var(--tangerine); color: var(--pine);
+  font-size: .9rem; font-weight: 600; border-radius: 99px;
+}
+
+/* ---------- 7. Table ---------- */
+.table-scroll { overflow-x: auto; margin-top: 2rem; }
+table { width: 100%; min-width: 560px; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--pine); color: var(--white); }
+tbody th { font-family: var(--font-head); font-size: 1.4rem; color: var(--pine); }
+tbody th small { display: block; font-family: var(--font-body); font-size: .85rem; font-weight: 400; color: var(--pine-soft); }
+tbody tr:nth-child(even) { background: var(--paper); }
+
+/* Live example links open in a new tab, so they get an arrow */
+.live { display: inline-block; margin-right: 1rem; font-weight: 600; color: var(--pine); text-decoration-color: var(--tangerine); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.live::after { content: " \2197"; color: var(--tangerine); }
+.live:hover { background: var(--tangerine); text-decoration: none; }
+
+/* ---------- 8. Panels, lists, details ---------- */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.panel { padding: 1.75rem; border: 2px solid var(--pine); }
+.panel--gain { background: var(--white); }
+.panel--risk { background: var(--pine); color: var(--white); }
+.panel ul { margin: 0; padding-left: 1.2rem; }
+.panel li { margin-bottom: .5rem; }
+
+.subhead { margin-top: 3rem; }
+.fixes { margin: 0; padding-left: 1.2rem; max-width: 62ch; }
+.fixes li { margin-bottom: .6rem; }
+
+details { border-bottom: 1px solid var(--line); padding: 1rem 0; max-width: 700px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: .6rem 0 0; color: var(--pine-soft); }
+
+.summary h2 { max-width: 26ch; }
+.thanks { font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--tangerine); }
+
+/* ---------- 9. Footer ---------- */
+.site-footer { padding: 2.5rem 0; background: var(--ink); color: var(--mist); font-size: .95rem; }
+
+.site-footer__title {
+  margin-bottom: 1.75rem;
+  font-family: var(--font-head); font-size: 1.2rem; font-weight: 800;
+  color: var(--white);
+}
+.site-footer__heading {
+  margin-bottom: .9rem;
+  font-size: .95rem; font-weight: 600; color: var(--tangerine);
+}
+
+/* Each member sits in an orange-ruled block, four across on desktop */
+.members {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.members li { padding-left: 1rem; border-left: 4px solid var(--tangerine); }
+.members__name { display: block; font-weight: 600; color: var(--white); }
+.members__id { font-size: .9rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .hero__inner,
+  .trio,
+  .kinds,
+  .duo { grid-template-columns: 1fr; }
+
+  .ledger__row { grid-template-columns: 1fr; gap: .4rem; }
+  .label { transform: none; }
+}
+
+@media (max-width: 600px) {
+  html { scroll-padding-top: 7rem; }
+  .site-header__inner { flex-direction: column; gap: .5rem; }
+  .nav { margin-left: 0; }
+  .nav a { padding: .35rem .75rem; font-size: .9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
